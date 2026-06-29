@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+.post-page-modern{
+min-height:100vh;
+padding:40px;
+
+background:
+radial-gradient(circle at top left,
+rgba(255,32,78,.15),
+transparent 30%),
+
+radial-gradient(circle at bottom right,
+rgba(255,32,78,.10),
+transparent 30%),
+
+#050505;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.post-container{
+width:100%;
+max-width:1200px;
+}
+
+.post-card-modern{
+
+background:
+rgba(255,255,255,.04);
+
+backdrop-filter:blur(25px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+border-radius:30px;
+
+padding:50px;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.45);
+}
+
+.post-card-modern h1{
+
+font-size:42px;
+font-weight:800;
+
+margin-bottom:10px;
+
+background:
+linear-gradient(
+90deg,
+#ffffff,
+#ff204e
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.post-card-modern p{
+
+color:#94a3b8;
+
+margin-bottom:30px;
+}
+
+.post-card-modern input,
+.post-card-modern textarea,
+.post-card-modern select{
+
+width:100%;
+
+padding:18px;
+
+margin-bottom:18px;
+
+background:#111827;
+
+border:1px solid transparent;
+
+border-radius:16px;
+
+color:white;
+
+font-size:15px;
+
+outline:none;
+
+transition:.3s;
+}
+
+.post-card-modern input:focus,
+.post-card-modern textarea:focus,
+.post-card-modern select:focus{
+
+border-color:#ff204e;
+
+box-shadow:
+0 0 20px rgba(255,32,78,.2);
+}
+
+.post-card-modern textarea{
+
+height:140px;
+
+resize:none;
+}
+
+.post-card-modern input[type="file"]{
+
+padding:14px;
+
+cursor:pointer;
+}
+
+.preview-img-modern{
+
+width:100%;
+max-width:350px;
+
+margin-top:20px;
+
+border-radius:20px;
+
+border:
+2px solid rgba(255,255,255,.08);
+
+display:block;
+}
+
+.post-card-modern button{
+
+width:100%;
+
+padding:18px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:16px;
+
+background:
+linear-gradient(
+135deg,
+#ff204e,
+#ff436b
+);
+
+color:white;
+
+font-size:16px;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.post-card-modern button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 15px 30px rgba(255,32,78,.3);
+}
+
+/* CATEGORY STYLING */
+
+.post-card-modern select option{
+
+background:#111827;
+color:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.post-page-modern{
+padding:20px;
+}
+
+.post-card-modern{
+padding:30px 20px;
+}
+
+.post-card-modern h1{
+font-size:30px;
+}
+
+.preview-img-modern{
+max-width:100%;
+}
+}

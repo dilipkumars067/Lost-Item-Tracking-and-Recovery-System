@@ -1,0 +1,58 @@
+.back-btn{
+position:fixed;
+top:25px;
+left:25px;
+z-index:1000;
+
+display:flex;
+align-items:center;
+gap:8px;
+
+padding:14px 24px;
+
+border:none;
+outline:none;
+
+border-radius:14px;
+
+background:rgba(17,17,17,.95);
+
+color:white;
+
+font-size:15px;
+font-weight:700;
+
+cursor:pointer;
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,.08);
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.35);
+
+transition:.35s ease;
+}
+
+.back-btn:hover{
+transform:translateY(-3px);
+background:#ff204e;
+border-color:#ff204e;
+box-shadow:
+0 15px 35px rgba(255,32,78,.35);
+}
+
+.back-btn:active{
+transform:scale(.98);
+}
+
+@media(max-width:768px){
+
+.back-btn{
+top:15px;
+left:15px;
+padding:12px 18px;
+font-size:14px;
+}
+
+}
