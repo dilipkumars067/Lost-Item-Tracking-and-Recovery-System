@@ -24,7 +24,7 @@ const db = mysql.createConnection({
   host: "localhost",
   user: "root",
   password: "root",
-  database: "phonkydb",
+  database: "projectDB",
 });
 
 db.connect((err) => {
@@ -40,7 +40,7 @@ app.post("/register", async (req, res) => {
   const { name, phone, email, password } = req.body;
 
   const checkSql =
-    "SELECT * FROM phonky_users WHERE email=?";
+    "SELECT * FROM users WHERE email=?";
 
   db.query(checkSql, [email], async (err, result) => {
     if (err) {
@@ -57,7 +57,7 @@ app.post("/register", async (req, res) => {
     );
 
     const sql = `
-      INSERT INTO phonky_users
+      INSERT INTO users
       (name,email,phone,password)
       VALUES(?,?,?,?)
     `;
@@ -87,7 +87,7 @@ app.post("/login", (req, res) => {
   const { email, password } = req.body;
 
   const sql =
-    "SELECT * FROM phonky_users WHERE email=?";
+    "SELECT * FROM users WHERE email=?";
 
   db.query(sql, [email], async (err, result) => {
     if (err) {
@@ -170,7 +170,7 @@ app.post("/post-item", (req, res) => {
 // GET ALL POSTS
 app.get("/posts", (req, res) => {
   const sql =
-    "SELECT * FROM phonky_posts ORDER BY id DESC";
+    "SELECT * FROM posts ORDER BY id DESC";
 
   db.query(sql, (err, result) => {
     if (err) {
@@ -186,7 +186,7 @@ app.get("/myposts/:email", (req, res) => {
   const email = req.params.email;
 
   const sql =
-    "SELECT * FROM phonky_posts WHERE user_email=? ORDER BY id DESC";
+    "SELECT * FROM posts WHERE user_email=? ORDER BY id DESC";
 
   db.query(sql, [email], (err, result) => {
     if (err) {
@@ -202,7 +202,7 @@ app.delete("/delete/:id", (req, res) => {
   const id = req.params.id;
 
   const sql =
-    "DELETE FROM phonky_posts WHERE id=?";
+    "DELETE FROM posts WHERE id=?";
 
   db.query(sql, [id], (err) => {
     if (err) {
@@ -218,7 +218,7 @@ app.put("/claim/:id", (req, res) => {
   const id = req.params.id;
 
   const sql =
-    "UPDATE phonky_posts SET status='Claimed' WHERE id=?";
+    "UPDATE posts SET status='Claimed' WHERE id=?";
 
   db.query(sql, [id], (err) => {
     if (err) {
