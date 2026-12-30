@@ -16,7 +16,7 @@ function Search() {
 
   const fetchPosts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/posts");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/posts`);
       setPosts(res.data);
     } catch (error) {
       console.log(error);
