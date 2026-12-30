@@ -26,6 +26,7 @@ const db = mysql.createConnection({
   password: process.env.DB_PASSWORD || "root",
   database: process.env.DB_NAME || "projectDB",  
     port: process.env.DB_PORT || 3306,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined,
 });
 
 db.connect((err) => {
