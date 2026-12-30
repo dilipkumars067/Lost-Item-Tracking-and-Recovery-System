@@ -16,7 +16,7 @@ function MyPosts() {
   const fetchPosts = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/myposts/${email}`
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/myposts/${email}`
       );
       setPosts(res.data);
     } catch (err) {
@@ -27,7 +27,7 @@ function MyPosts() {
   const deletePost = async (id) => {
     try {
       await axios.delete(
-        `http://localhost:5000/delete/${id}`
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/delete/${id}`
       );
       fetchPosts();
     } catch (err) {
@@ -38,7 +38,7 @@ function MyPosts() {
   const claimItem = async (id) => {
     try {
       await axios.put(
-        `http://localhost:5000/claim/${id}`
+        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/claim/${id}`
       );
       fetchPosts();
     } catch (err) {
