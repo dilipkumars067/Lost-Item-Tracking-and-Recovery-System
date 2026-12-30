@@ -15,7 +15,7 @@ function Details() {
 
   const fetchItem = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/posts");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/posts`);
 
       const found = res.data.find(
         (p) => String(p.id) === String(id)
