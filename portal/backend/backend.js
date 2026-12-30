@@ -21,10 +21,11 @@ app.use(
 );
 
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "root",
-  database: "projectDB",
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "root",
+  database: process.env.DB_NAME || "projectDB",  
+    port: process.env.DB_PORT || 3306,
 });
 
 db.connect((err) => {
@@ -130,7 +131,7 @@ app.post("/post-item", (req, res) => {
   } = req.body;
 
   const sql = `
-  INSERT INTO phonky_posts
+  INSERT INTO posts
   (
     title,
     category,
@@ -231,8 +232,9 @@ app.put("/claim/:id", (req, res) => {
 });
 
 // SERVER
-app.listen(5000, () => {
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
   console.log(
-    "Server Running on Port 5000"
+    `Server Running on Port ${PORT}`
   );
 });
