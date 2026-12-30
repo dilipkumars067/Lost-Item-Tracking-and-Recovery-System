@@ -44,7 +44,7 @@ function Post() {
     }
 
     try {
-      await axios.post("http://localhost:5000/post-item", {
+      await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/post-item`, {
         title,
         category,
         description,
